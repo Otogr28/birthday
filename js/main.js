@@ -355,7 +355,14 @@
     const y = nextStop();
     if (y !== null) scrollTo({ top: y, behavior: reduceMotion ? "auto" : "smooth" });
   });
-  addEventListener("scroll", () => { if (nextBtn.classList.contains("is-on") || scrollY > 40) syncNext(); }, { passive: true });
+  // While the page is moving the button gets out of the way; it comes back
+  // once the person has been still for a moment and there is more below.
+  const IDLE_MS = 2200;
+  addEventListener("scroll", () => {
+    nextBtn.classList.remove("is-on");
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(syncNext, IDLE_MS);
+  }, { passive: true });
   addEventListener("resize", syncNext);
   viewer.addEventListener("close", syncNext);
 
