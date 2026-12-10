@@ -116,7 +116,7 @@ window.CARD = {
   // Música de fondo. Empieza al abrir el sobre y se puede silenciar con el
   // botón de arriba a la derecha. Poné null para no tener música.
   // (Gymnopédie n.º 1 de Erik Satie, piano de Robin Alciatore, dominio público, Musopen.)
-  music: { src: "audio/gymnopedie-1.mp3", volume: 0.8 },
+  music: { src: "audio/monoco.mp3", volume: 0.8 },
 
   // Lo que aparece cuando se apagan todas las velas.
   wish: "Deseo pedido. Gracias por la ayuda.",
