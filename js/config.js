@@ -18,7 +18,7 @@ window.CARD = {
     // Lo que se ve en grande al abrir la carta.
     realDate: "28 NOV",
     partyDate: "26 DIC",
-    tagline: "Un poco tarde, pero en casa y con ustedes.",
+    tagline: "Solo 28 días tarde…",
     // Textos de la sección de detalles.
     when: "Sábado 26 de diciembre, 3:30 p.m.",
     where: "Mi casa",
