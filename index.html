@@ -134,14 +134,14 @@
         <div><dt>Cuándo</dt><dd id="party-when"></dd></div>
         <div><dt>Dónde</dt><dd id="party-where"></dd><dd class="party-address" id="party-address" hidden></dd></div>
       </dl>
-      <div class="party-actions">
+      <div class="party-actions" id="party-actions">
         <button class="btn" id="ics-btn" type="button">Agregar al calendario</button>
         <a class="btn" id="gcal-btn" target="_blank" rel="noopener">Abrir en Google Calendar</a>
         <a class="btn" id="map-btn" target="_blank" rel="noopener" hidden>Cómo llegar</a>
       </div>
     </section>
 
-    <section class="rsvp" aria-labelledby="rsvp-title" data-reveal>
+    <section class="rsvp" id="rsvp" aria-labelledby="rsvp-title" data-reveal>
       <h2 id="rsvp-title">Confirmá si venís</h2>
       <p class="rsvp-deadline" id="rsvp-deadline" hidden></p>
       <form class="rsvp-form" id="rsvp-form">
@@ -164,14 +164,15 @@
     </section>
 
     <footer class="outro">
-      <p>Hecho con cariño para el 26 de diciembre</p>
+      <p id="outro-line"></p>
       <button class="btn btn-quiet" id="reseal-btn" type="button">Cerrar el sobre otra vez</button>
     </footer>
   </main>
 
-  <div class="scroll-hint" id="scroll-hint" aria-hidden="true">
-    <svg viewBox="0 0 32 40" width="32" height="40"><path d="M16 3v30M5 23l11 12 11-12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </div>
+  <button class="next-btn" id="next-btn" type="button">
+    <span id="next-label">Tocá aquí para seguir</span>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v16M5 13l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
 
   <dialog class="viewer" id="viewer" aria-label="Foto">
     <figure>

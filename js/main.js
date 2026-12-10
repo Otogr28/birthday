@@ -23,12 +23,37 @@
   const inHonduras = (opts) =>
     new Intl.DateTimeFormat("es-HN", { timeZone: "America/Tegucigalpa", ...opts }).format(start);
 
+  // Every date shown on the page is derived from the birthday and the party start,
+  // so changing either in config.js updates all of them.
+  const partY = Number(inHonduras({ year: "numeric" }));
+  const partM = Number(inHonduras({ month: "numeric" }));
+  const partD = Number(inHonduras({ day: "numeric" }));
+  const [bdayM, bdayD] = String(C.birthday || "01-01").split("-").map(Number);
+  const bdayY = bdayM < partM || (bdayM === partM && bdayD <= partD) ? partY : partY - 1;
+  const monthName = (m, style) =>
+    new Intl.DateTimeFormat("es", { month: style, timeZone: "UTC" }).format(Date.UTC(2024, m - 1, 15)).replace(".", "");
+  const daysLate = Math.round((Date.UTC(partY, partM - 1, partD) - Date.UTC(bdayY, bdayM - 1, bdayD)) / 864e5);
+  const partyDateText = `${partD} de ${monthName(partM, "long")}`;
+  const bdayDateText = `${bdayD} de ${monthName(bdayM, "long")}`;
+  const partyShort = `${partD} ${monthName(partM, "short").toUpperCase()}`;
+  const bdayShort = `${bdayD} ${monthName(bdayM, "short").toUpperCase()}`;
+  const weekday = inHonduras({ weekday: "long" });
+  const clock = inHonduras({ hour: "numeric", minute: "2-digit", hour12: true })
+    .replace(/\s+/g, " ").replace(/([ap])\.\s?m\./i, "$1.m.");
+  const whenText = `${weekday.charAt(0).toUpperCase() + weekday.slice(1)} ${partyDateText}, ${clock}`;
+  const fill = (text) => String(text || "")
+    .replace(/\{dias\}/g, daysLate)
+    .replace(/\{dia\}/g, partD)
+    .replace(/\{fecha\}/g, partyDateText)
+    .replace(/\{cumple\}/g, bdayDateText);
+
   document.title = ev.title || document.title;
   $("hero-title").textContent = ev.title || "";
-  $("old-date").textContent = ev.realDate || "";
-  $("new-date").textContent = ev.partyDate || "";
-  $("hero-tagline").textContent = ev.tagline || "";
-  $("hero-dates").setAttribute("aria-label", `Era el ${ev.realDate}, se celebra el ${ev.partyDate}`);
+  $("old-date").textContent = bdayShort;
+  $("new-date").textContent = partyShort;
+  $("hero-tagline").textContent = fill(ev.tagline);
+  $("hero-dates").setAttribute("aria-label", `Era el ${bdayDateText}, se celebra el ${partyDateText}`);
+  $("outro-line").textContent = `Hecho con cariño para el ${partyDateText}`;
 
   $("pm-day").textContent =
     `${inHonduras({ day: "numeric" })} ${inHonduras({ month: "short" }).replace(".", "").toUpperCase()}`;
@@ -67,6 +92,12 @@
       msg.hidden = false;
       const over = now > endMs;
       msg.textContent = over ? "Gracias por venir. Estuvo buenísimo." : "¡Es hoy!";
+      // Once the party is over there is nothing left to confirm or add to a calendar.
+      if (over) {
+        $("rsvp").hidden = true;
+        $("party-actions").hidden = true;
+        $("party-title").textContent = "Ya lo celebramos";
+      }
       $("cover-count").textContent = over ? "" : "¡Es hoy!";
     }
   }
@@ -79,10 +110,10 @@
   const body = $("letter-body");
   (C.letter || []).forEach((text) => {
     const p = document.createElement("p");
-    p.textContent = text;
+    p.textContent = fill(text);
     body.appendChild(p);
   });
-  $("signoff").textContent = C.signoff || "";
+  $("signoff").textContent = fill(C.signoff);
 
   // ---------- Envelope ----------
   const envelope = $("envelope");
@@ -114,7 +145,7 @@
     envelope.classList.remove("is-flipped", "is-open", "is-out");
     inside.hidden = true;
     clearTimeout(hintTimer);
-    hint.classList.remove("is-on");
+    nextBtn.classList.remove("is-on");
     opening = false;
     relight();
     envelope.focus();
@@ -230,6 +261,7 @@
     const many = loaded.length > 1;
     $("viewer-prev").hidden = $("viewer-next").hidden = !many;
     if (!viewer.open) viewer.showModal();
+    syncNext();
   }
   $("viewer-prev").addEventListener("click", () => showPhoto(current - 1));
   $("viewer-next").addEventListener("click", () => showPhoto(current + 1));
@@ -288,18 +320,44 @@
   addEventListener("resize", queueScroll);
   addEventListener("load", queueScroll);
 
-  // ---------- Down arrow ----------
-  // Shown once the hero has finished appearing, hidden as soon as the page is scrolled.
-  const hint = $("scroll-hint");
+  // ---------- "Keep going" button ----------
+  // Stays at the bottom while there is more page below. A tap scrolls to the next
+  // part (countdown, letter, each photo scene, candles, details, RSVP).
+  const nextBtn = $("next-btn");
+  const stops = () => [...document.querySelectorAll(".countdown, #letter, .scene, .cake, #party, #rsvp")]
+    .filter((el) => !el.hidden && el.offsetParent !== null);
+  const pageY = (el) => { // position in the page, ignoring the entrance offset
+    let y = 0;
+    for (let n = el; n; n = n.offsetParent) y += n.offsetTop;
+    return y;
+  };
+  function nextStop() {
+    const from = scrollY + 60;
+    for (const el of stops()) {
+      const y = pageY(el) - 28;
+      if (y > from) return y;
+    }
+    return null;
+  }
+  function syncNext() {
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 80;
+    const show = !inside.hidden && !viewer.open && !atEnd && nextStop() !== null;
+    nextBtn.classList.toggle("is-on", show);
+    $("next-label").textContent = scrollY < 40 ? "Tocá aquí para seguir" : "Seguir";
+  }
   let hintTimer = 0;
   function armHint(delay) {
     clearTimeout(hintTimer);
-    hint.classList.remove("is-on");
-    hintTimer = setTimeout(() => { if (scrollY < 40 && !inside.hidden) hint.classList.add("is-on"); }, delay);
+    nextBtn.classList.remove("is-on");
+    hintTimer = setTimeout(syncNext, delay);
   }
-  addEventListener("scroll", () => {
-    if (scrollY > 40) { clearTimeout(hintTimer); hint.classList.remove("is-on"); }
-  }, { passive: true });
+  nextBtn.addEventListener("click", () => {
+    const y = nextStop();
+    if (y !== null) scrollTo({ top: y, behavior: reduceMotion ? "auto" : "smooth" });
+  });
+  addEventListener("scroll", () => { if (nextBtn.classList.contains("is-on") || scrollY > 40) syncNext(); }, { passive: true });
+  addEventListener("resize", syncNext);
+  viewer.addEventListener("close", syncNext);
 
   // ---------- Candles ----------
   const candleRow = $("candles");
@@ -436,7 +494,7 @@
   }
 
   // ---------- Details: calendar and map ----------
-  $("party-when").textContent = ev.when || "";
+  $("party-when").textContent = ev.when || whenText;
   $("party-where").textContent = ev.where || "";
   const hasAddress = Boolean((ev.address || "").trim());
   if (hasAddress) {
@@ -449,7 +507,7 @@
 
   const stampUTC = (ms) => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   const place = hasAddress ? `${ev.where}, ${ev.address}` : ev.where || "";
-  const calDetails = ev.tagline || "";
+  const calDetails = fill(ev.tagline);
 
   $("gcal-btn").href =
     "https://calendar.google.com/calendar/render?action=TEMPLATE" +
@@ -553,9 +611,9 @@
     const going = form.elements.going.value === "si";
     const n = Math.max(1, Number(form.elements.guests.value) || 1);
     const text = going
-      ? `Hola ${C.name}, soy ${name}. Confirmo que voy a tu cumple el 26 de diciembre. ` +
+      ? `Hola ${C.name}, soy ${name}. Confirmo que voy a tu cumple el ${partyDateText}. ` +
         (n === 1 ? "Voy solo yo." : `Vamos ${n} personas.`)
-      : `Hola ${C.name}, soy ${name}. No voy a poder ir a tu cumple el 26. ¡Feliz cumpleaños atrasado!`;
+      : `Hola ${C.name}, soy ${name}. No voy a poder ir a tu cumple el ${partD}. ¡Feliz cumpleaños atrasado!`;
     window.open(`https://wa.me/${ev.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   });
 

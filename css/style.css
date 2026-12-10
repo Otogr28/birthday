@@ -323,25 +323,44 @@ body:not(.sealed) .cover { opacity: 0; visibility: hidden; pointer-events: none;
   94% { transform: rotate(1.2deg) translateX(1px); }
 }
 
-/* Down arrow after the envelope opens; goes away once the page is scrolled. */
-.scroll-hint {
+/* "Keep going" button: always at the bottom while there is more page below.
+   Tapping it scrolls to the next part, so nobody has to know to swipe. */
+.next-btn {
   position: fixed;
   left: 50%;
-  bottom: max(1.4rem, env(safe-area-inset-bottom));
-  z-index: 5;
-  margin-left: -16px;
-  color: var(--gold);
-  pointer-events: none;
+  bottom: max(1.1rem, env(safe-area-inset-bottom));
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 54px;
+  padding: .5rem 1.3rem .5rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #0A0A0A;
+  font: 600 1.15rem var(--serif);
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .6);
+  transform: translateX(-50%) translateY(140%);
   opacity: 0;
   visibility: hidden;
-  transition: opacity .5s ease, visibility .5s;
+  transition: transform .45s cubic-bezier(.2, .9, .3, 1), opacity .35s ease, visibility .45s;
 }
-.scroll-hint.is-on { opacity: 1; visibility: visible; }
-.scroll-hint svg { display: block; animation: hint-bob 1.9s ease-in-out infinite; }
-@keyframes hint-bob {
-  0%, 100% { opacity: .15; transform: translateY(-7px); }
-  50% { opacity: 1; transform: translateY(5px); }
+.next-btn.is-on { transform: translateX(-50%); opacity: 1; visibility: visible; animation: next-pulse 2.2s ease-out infinite; }
+.next-btn svg { flex: none; animation: next-arrow 1.5s ease-in-out infinite; }
+@keyframes next-arrow {
+  0% { opacity: 0; transform: translateY(-7px); }
+  45% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(7px); }
 }
+@keyframes next-pulse {
+  0% { box-shadow: 0 10px 30px rgba(0, 0, 0, .6), 0 0 0 0 rgba(205, 168, 90, .55); }
+  70%, 100% { box-shadow: 0 10px 30px rgba(0, 0, 0, .6), 0 0 0 18px rgba(205, 168, 90, 0); }
+}
+/* Room at the bottom so the button never covers the last buttons of the page. */
+main { padding-bottom: 5.5rem; }
 
 /* ---------- Inside ---------- */
 

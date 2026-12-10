@@ -15,12 +15,14 @@ window.CARD = {
     // instante, sin importar la zona horaria de quien abra la página.
     start: "2026-12-26T15:30:00-06:00",
     durationHours: 5,
-    // Lo que se ve en grande al abrir la carta.
-    realDate: "28 NOV",
-    partyDate: "26 DIC",
-    tagline: "Solo 28 días tarde…",
-    // Textos de la sección de detalles.
-    when: "Sábado 26 de diciembre, 3:30 p.m.",
+    // Las fechas que se ven en la página salen solas de "birthday" y "start":
+    // el "28 NOV" tachado, el "26 DIC" grande, el "Sábado 26 de diciembre, 3:30 p.m."
+    // y los días de atraso. En los textos podés usar estas marcas:
+    //   {dias}   días entre el cumpleaños y la fiesta (28)
+    //   {dia}    día de la fiesta (26)
+    //   {fecha}  fecha de la fiesta (26 de diciembre)
+    //   {cumple} fecha del cumpleaños (28 de noviembre)
+    tagline: "Solo {dias} días tarde…",
     where: "Mi casa",
     // Dirección para el botón "Cómo llegar". Vacía = el botón no aparece.
     address: "",
@@ -44,10 +46,10 @@ window.CARD = {
 
   // La carta. Un texto por párrafo.
   letter: [
-    "Como sabrán, mi cumpleaños fue el 28 de noviembre. Pero sé que me extrañan, así que, solo por ustedes (no es que yo los extrañe), lo vamos a celebrar el 26. Vení y celebrémoslo.",
+    "Como sabrán, mi cumpleaños fue el {cumple}. Pero sé que me extrañan, así que, solo por ustedes (no es que yo los extrañe), lo vamos a celebrar el {dia}. Vení y celebrémoslo.",
     "Este año se fue rápido. Agraciado con Dios que los puedo volver a ver. Algunos de los mejores momentos del año están abajito. Bajá, deslizá para abajo, mirá las fotos, ayudame con las velas y al final confirmame si venís.",
   ],
-  signoff: "Nos vemos el 26,",
+  signoff: "Nos vemos el {dia},",
 
   // Fotos y videos, por escenas. Cada escena aparece al bajar con su frase
   // (prompt) y una o dos fotos o videos. Poné los archivos en images/.
