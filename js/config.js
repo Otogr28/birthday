@@ -88,7 +88,7 @@ window.CARD = {
       items: [{ src: "images/carta-pokemon.mp4", poster: "images/carta-pokemon-poster.jpg", caption: "" }],
     },
     {
-      prompt: "Y gente que hizo el año mejor.",
+      prompt: "Y hubo gente que hizo el año mejor.",
       items: [
         { src: "images/selfie-sofa.jpg", caption: "" },
         { src: "images/pulgares.jpg", caption: "" },
