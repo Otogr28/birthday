@@ -62,6 +62,13 @@ window.CARD = {
       ],
     },
     {
+      prompt: "Y cuando digo mucho, es mucho.",
+      items: [
+        { src: "images/estudio-laboratorio.mp4", poster: "images/estudio-laboratorio-poster.jpg", caption: "" },
+        { src: "images/estudio-fourier.jpg", caption: "" },
+      ],
+    },
+    {
       prompt: "Pero no todo fue estudiar.",
       items: [
         { src: "images/amigos-lentes.jpg", caption: "" },
@@ -87,7 +94,7 @@ window.CARD = {
       items: [{ src: "images/flores.jpg", caption: "" }],
     },
     {
-      prompt: "Y bueno, este soy yo. Un año más viejo.",
+      prompt: "Y bueno, su servidor.",
       items: [{ src: "images/espejo.jpg", caption: "" }],
     },
   ],
