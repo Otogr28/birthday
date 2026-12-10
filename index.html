@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oto's Birthday</title>
+  <meta name="description" content="Estás invitado. Sábado 26 de diciembre, 3:30 p.m., en mi casa.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Oto's Birthday">
+  <meta property="og:description" content="Estás invitado. Sábado 26 de diciembre, 3:30 p.m., en mi casa.">
+  <meta property="og:url" content="https://otogr28.github.io/birthday/">
+  <meta property="og:image" content="https://otogr28.github.io/birthday/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#DCE5F5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="sealed">
+
+  <!-- Cover: the envelope -->
+  <section class="cover" id="cover">
+    <div class="envelope-stage">
+      <button class="envelope" id="envelope" type="button" aria-label="Abrir el sobre">
+        <span class="env-inner">
+          <span class="face front">
+            <span class="front-paper">
+              <span class="sender">De <span data-name></span></span>
+              <svg class="postmark" viewBox="0 0 204 120" aria-hidden="true">
+                <defs>
+                  <path id="pm-top" d="M16 60A44 44 0 0 1 104 60"/>
+                  <path id="pm-bottom" d="M8 60A52 52 0 0 0 112 60"/>
+                </defs>
+                <g fill="none" stroke="currentColor">
+                  <circle cx="60" cy="60" r="57" stroke-width="1.6"/>
+                  <circle cx="60" cy="60" r="38" stroke-width="1"/>
+                  <g stroke-width="1.4" stroke-linecap="round">
+                    <path d="M122 38q10-7 20 0t20 0 20 0 20 0"/>
+                    <path d="M122 49q10-7 20 0t20 0 20 0 20 0"/>
+                    <path d="M122 60q10-7 20 0t20 0 20 0 20 0"/>
+                    <path d="M122 71q10-7 20 0t20 0 20 0 20 0"/>
+                    <path d="M122 82q10-7 20 0t20 0 20 0 20 0"/>
+                  </g>
+                </g>
+                <g fill="currentColor" text-anchor="middle">
+                  <text class="pm-arc"><textPath href="#pm-top" startOffset="50%">OTO’S BIRTHDAY</textPath></text>
+                  <text class="pm-arc"><textPath href="#pm-bottom" startOffset="50%">HONDURAS</textPath></text>
+                  <text class="pm-day" id="pm-day" x="60" y="60"></text>
+                  <text class="pm-year" id="pm-year" x="60" y="76"></text>
+                </g>
+              </svg>
+              <span class="stamp" aria-hidden="true"><span class="stamp-inner" id="stamp"></span></span>
+              <span class="address">
+                <span class="address-label">Para</span>
+                <span class="address-name" id="to-name"></span>
+                <span class="address-rule"></span>
+                <span class="address-rule"></span>
+              </span>
+              <span class="airmail" aria-hidden="true">Por avión</span>
+            </span>
+          </span>
+          <span class="face back" aria-hidden="true">
+            <span class="back-inside"></span>
+            <span class="sheet"><i></i><i></i><i></i><i></i></span>
+            <span class="pocket"></span>
+            <span class="flap"></span>
+          </span>
+        </span>
+      </button>
+    </div>
+    <p class="cover-hint"><span id="cover-count"></span> Tocá el sobre para abrirlo.</p>
+  </section>
+
+  <!-- Inside -->
+  <main id="inside" hidden>
+
+    <header class="hero" id="hero" tabindex="-1">
+      <p class="hero-open">Estás invitado a</p>
+      <h1 class="hero-title" id="hero-title"></h1>
+      <p class="hero-dates" id="hero-dates">
+        <span class="hero-was" aria-hidden="true">
+          <span class="old-date" id="old-date"></span>
+          <svg class="arrow" viewBox="0 0 48 16" width="48" height="16"><path d="M0 8h45M38 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <strong class="new-date" id="new-date" aria-hidden="true"></strong>
+      </p>
+      <p class="hero-tagline" id="hero-tagline"></p>
+    </header>
+
+    <section class="countdown" aria-label="Cuenta regresiva" data-reveal>
+      <div class="count-grid" id="count-grid">
+        <div><b id="cd-d">0</b><span>días</span></div>
+        <div><b id="cd-h">00</b><span>horas</span></div>
+        <div><b id="cd-m">00</b><span>minutos</span></div>
+        <div><b id="cd-s">00</b><span>segundos</span></div>
+      </div>
+      <p class="count-msg" id="count-msg" hidden></p>
+    </section>
+
+    <article class="letter" id="letter" data-reveal>
+      <h2 class="letter-greeting">Hola, <span id="dear-name"></span>:</h2>
+      <div id="letter-body"></div>
+      <p class="letter-signoff"><span id="signoff"></span><br><span class="signature" data-name></span></p>
+    </article>
+
+    <section class="photos" aria-labelledby="photos-title">
+      <h2 id="photos-title" data-reveal>El año en fotos</h2>
+      <div class="photo-wall" id="photo-wall"></div>
+    </section>
+
+    <section class="cake" aria-labelledby="cake-title" data-reveal>
+      <h2 id="cake-title">Ahora las velas</h2>
+      <p class="cake-help" id="cake-help">Tocá cada vela para apagarla, o usá el micrófono y soplá de verdad.</p>
+      <div class="candles" id="candles"></div>
+      <div class="cake-base" aria-hidden="true"></div>
+      <div class="cake-actions">
+        <button class="btn" id="mic-btn" type="button">Soplar con el micrófono</button>
+        <button class="btn btn-quiet" id="relight-btn" type="button" hidden>Encenderlas otra vez</button>
+      </div>
+      <p class="wish" id="wish" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="party" id="party" aria-labelledby="party-title" data-reveal>
+      <h2 id="party-title">Venite a celebrar</h2>
+      <dl class="party-details">
+        <div><dt>Cuándo</dt><dd id="party-when"></dd></div>
+        <div><dt>Dónde</dt><dd id="party-where"></dd><dd class="party-address" id="party-address" hidden></dd></div>
+      </dl>
+      <div class="party-actions">
+        <button class="btn" id="ics-btn" type="button">Agregar al calendario</button>
+        <a class="btn" id="gcal-btn" target="_blank" rel="noopener">Abrir en Google Calendar</a>
+        <a class="btn" id="map-btn" target="_blank" rel="noopener" hidden>Cómo llegar</a>
+      </div>
+    </section>
+
+    <section class="rsvp" aria-labelledby="rsvp-title" data-reveal>
+      <h2 id="rsvp-title">Confirmá si venís</h2>
+      <p class="rsvp-deadline" id="rsvp-deadline" hidden></p>
+      <form class="rsvp-form" id="rsvp-form">
+        <label class="field">
+          <span>Tu nombre</span>
+          <input type="text" name="name" autocomplete="name" required maxlength="60">
+        </label>
+        <fieldset class="choice">
+          <legend>¿Venís?</legend>
+          <label><input type="radio" name="going" value="si" checked><span>Voy</span></label>
+          <label id="no-option"><input type="radio" name="going" value="no" tabindex="-1"><span>No puedo</span></label>
+          <p class="no-msg" id="no-msg" role="status" aria-live="polite"></p>
+        </fieldset>
+        <label class="field field-small" id="guests-field">
+          <span>¿Cuántos vienen, contándote?</span>
+          <input type="number" name="guests" min="1" max="15" value="1" inputmode="numeric">
+        </label>
+        <button class="btn btn-solid" type="submit">Enviar por WhatsApp</button>
+      </form>
+    </section>
+
+    <footer class="outro">
+      <p>Hecho con cariño para el 26 de diciembre</p>
+      <button class="btn btn-quiet" id="reseal-btn" type="button">Cerrar el sobre otra vez</button>
+    </footer>
+  </main>
+
+  <dialog class="viewer" id="viewer" aria-label="Foto">
+    <figure>
+      <img id="viewer-img" alt="">
+      <figcaption id="viewer-caption"></figcaption>
+    </figure>
+    <div class="viewer-controls">
+      <button class="btn" id="viewer-prev" type="button">Anterior</button>
+      <button class="btn" id="viewer-close" type="button">Cerrar</button>
+      <button class="btn" id="viewer-next" type="button">Siguiente</button>
+    </div>
+  </dialog>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
