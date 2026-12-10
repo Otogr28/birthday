@@ -189,7 +189,8 @@
     const vh = innerHeight;
     for (const el of scrubbed) {
       const top = el.getBoundingClientRect().top;
-      const raw = Math.min(1, Math.max(0, (vh * 0.98 - top) / (vh * 0.42)));
+      const span = el.classList.contains("print") ? 0.6 : 0.42; // photos take longer to settle
+      const raw = Math.min(1, Math.max(0, (vh * 0.98 - top) / (vh * span)));
       const eased = 1 - Math.pow(1 - raw, 3);
       el.style.setProperty("--p", eased.toFixed(3));
     }
