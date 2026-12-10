@@ -302,7 +302,7 @@
     const dpr = Math.min(devicePixelRatio || 1, 2);
     const W = (canvas.width = innerWidth * dpr);
     const H = (canvas.height = innerHeight * dpr);
-    const colors = ["#2743D6", "#E0453F", "#FFB627", "#F7F9FD", "#131B33"];
+    const colors = ["#CDA85A", "#E8CF8E", "#FBFAF6", "#94742C", "#FFFFFF"];
     const bits = Array.from({ length: 150 }, () => ({
       x: W / 2 + (Math.random() - 0.5) * W * 0.3,
       y: H * 0.55,
