@@ -84,6 +84,10 @@ window.CARD = {
       ],
     },
     {
+      prompt: "Y hasta me salió la carta buena.",
+      items: [{ src: "images/carta-pokemon.mp4", poster: "images/carta-pokemon-poster.jpg", caption: "" }],
+    },
+    {
       prompt: "Y gente que hizo el año mejor.",
       items: [
         { src: "images/selfie-sofa.jpg", caption: "" },

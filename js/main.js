@@ -241,22 +241,34 @@
   // ---------- Scroll-driven entrances ----------
   // Each element gets --p from 0 (just below the screen) to 1 (settled),
   // tied to scroll position so it scrubs back and forth with the page.
-  const scrubbed = [...document.querySelectorAll("[data-reveal], .print")];
+  // The value eases toward its target each frame instead of jumping, so a hard
+  // flick of the wheel still plays as a smooth entrance.
+  const scrubbed = [...document.querySelectorAll("[data-reveal], .print")].map((el) => ({ el, cur: 0, shown: -1 }));
+  const EASE = 0.085; // lower = slower, softer catch-up
   let scrollQueued = false;
-  function updateScroll() {
+  function updateScroll(snap) {
     scrollQueued = false;
     if (reduceMotion || inside.hidden) return;
     const vh = innerHeight;
-    for (const el of scrubbed) {
-      const top = el.getBoundingClientRect().top;
-      const span = el.classList.contains("print") ? 0.6 : 0.42; // photos take longer to settle
+    let moving = false;
+    for (const s of scrubbed) {
+      const top = s.el.getBoundingClientRect().top;
+      const span = s.el.classList.contains("print") ? 0.6 : 0.42; // photos take longer to settle
       const raw = Math.min(1, Math.max(0, (vh * 0.98 - top) / (vh * span)));
-      const eased = 1 - Math.pow(1 - raw, 3);
-      el.style.setProperty("--p", eased.toFixed(3));
+      const target = 1 - Math.pow(1 - raw, 3);
+      if (snap === true) s.cur = target;
+      else {
+        const diff = target - s.cur;
+        if (Math.abs(diff) > 0.002) { s.cur += diff * EASE; moving = true; }
+        else s.cur = target;
+      }
+      const out = s.cur.toFixed(3);
+      if (out !== s.shown) { s.shown = out; s.el.style.setProperty("--p", out); }
     }
+    if (moving) queueScroll();
   }
   const queueScroll = () => {
-    if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(updateScroll); }
+    if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(() => updateScroll()); }
   };
   addEventListener("scroll", queueScroll, { passive: true });
   addEventListener("resize", queueScroll);
