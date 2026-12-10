@@ -148,7 +148,7 @@
         </label>
         <fieldset class="choice">
           <legend>¿Venís?</legend>
-          <label><input type="radio" name="going" value="si" checked><span>Voy</span></label>
+          <label id="yes-option"><input type="radio" name="going" value="si" checked><span>Voy</span></label>
           <label id="no-option"><input type="radio" name="going" value="no" tabindex="-1"><span>No puedo</span></label>
           <p class="no-msg" id="no-msg" role="status" aria-live="polite"></p>
         </fieldset>
@@ -156,7 +156,7 @@
           <span>¿Cuántos vienen, contándote?</span>
           <input type="number" name="guests" min="1" max="15" value="1" inputmode="numeric">
         </label>
-        <button class="btn btn-solid" type="submit">Enviar por WhatsApp</button>
+        <button class="btn btn-solid" id="send-btn" type="submit">Enviar por WhatsApp</button>
       </form>
     </section>
 

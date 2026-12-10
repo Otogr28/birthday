@@ -499,6 +499,15 @@
     if (form.elements.going.value !== "si") { form.elements.going[0].checked = true; flee(); syncGuests(); }
   });
 
+  // Tapping "Voy" shakes the send button to point at the next step.
+  const sendBtn = $("send-btn");
+  $("yes-option").addEventListener("click", () => {
+    sendBtn.classList.remove("is-shaking");
+    void sendBtn.offsetWidth; // restart the animation
+    sendBtn.classList.add("is-shaking");
+  });
+  sendBtn.addEventListener("animationend", () => sendBtn.classList.remove("is-shaking"));
+
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = form.elements.name.value.trim();
