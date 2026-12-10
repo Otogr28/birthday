@@ -47,7 +47,7 @@ window.CARD = {
   // La carta. Un texto por párrafo.
   letter: [
     "Como sabrán, mi cumpleaños fue el {cumple}. Pero sé que me extrañan, así que, solo por ustedes (no es que yo los extrañe), lo vamos a celebrar el {dia}. Vení y celebrémoslo.",
-    "Este año se fue rápido. Agraciado con Dios que los puedo volver a ver. Algunos de los mejores momentos del año están abajito. Bajá, deslizá para abajo, mirá las fotos, ayudame con las velas y al final confirmame si venís.",
+    "Este año se fue rápido. Agradecido con Dios porque los puedo volver a ver. Algunos de los mejores momentos del año están abajito. Bajá, deslizá para abajo, mirá las fotos, ayudame con las velas y al final confirmame si venís.",
   ],
   signoff: "Nos vemos el {dia},",
 
