@@ -44,7 +44,7 @@ window.CARD = {
 
   // La carta. Un texto por párrafo.
   letter: [
-    "Como sabrán, mi cumpleaños fue el 28 de noviembre. Pero sé que me extrañan, entonces por eso, solo por ustedes (no es que yo los extrañe), lo vamos a celebrar así.",
+    "Como sabrán, mi cumpleaños fue el 28 de noviembre. Pero sé que me extrañan, así que, solo por ustedes (no es que yo los extrañe), lo vamos a celebrar el 26. Vení y celebrémoslo.",
     "Este año se fue rápido. Algunas de sus mejores partes están en las fotos de abajo, y es bastante probable que salgas en alguna.",
     "Bajá, mirá las fotos, ayudame con las velas y al final confirmame si venís.",
   ],

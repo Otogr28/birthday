@@ -9,7 +9,7 @@
   --red: #E0453F;
   --flame: #FFB627;
 
-  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --display: "Newsreader", Georgia, "Times New Roman", serif;
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
 
   --stripes: repeating-linear-gradient(-45deg,
@@ -28,15 +28,15 @@ body {
   min-height: 100dvh;
   background: var(--sky);
   color: var(--ink);
-  font-family: var(--display);
-  font-size: 1.0625rem;
+  font-family: var(--serif);
+  font-size: 1.125rem;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
 body.sealed { overflow: hidden; }
 
-h1, h2 { font-family: var(--display); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; margin: 0; }
+h1, h2 { font-family: var(--display); font-weight: 500; letter-spacing: -0.015em; line-height: 1.08; margin: 0; }
 h2 { font-size: clamp(2rem, 7vw, 3.25rem); }
 
 :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 4px; border-radius: 4px; }
@@ -156,7 +156,7 @@ body:not(.sealed) .cover { opacity: 0; visibility: hidden; pointer-events: none;
   height: 100%;
   background: var(--cobalt);
   color: #fff;
-  font-weight: 800;
+  font-weight: 600;
   line-height: .9;
   outline: 1px solid rgba(255, 255, 255, .55);
   outline-offset: -4px;
@@ -181,7 +181,7 @@ body:not(.sealed) .cover { opacity: 0; visibility: hidden; pointer-events: none;
   transform: rotate(-7deg);
 }
 .pm-arc { font: 600 8.5px var(--display); letter-spacing: .16em; }
-.pm-day { font: 800 15px var(--display); letter-spacing: .02em; }
+.pm-day { font: 700 15px var(--display); letter-spacing: .02em; }
 .pm-year { font: 600 10px var(--display); letter-spacing: .12em; }
 
 .address {
@@ -298,7 +298,7 @@ main > * { max-width: 44rem; margin-inline: auto; }
 .letter-greeting { font-size: clamp(2.4rem, 10vw, 4.25rem); margin-bottom: .6em; overflow-wrap: anywhere; }
 .letter p { margin: 0 0 1.1em; max-width: 34em; }
 .letter-signoff { margin-top: 2em !important; font-style: italic; }
-.signature { font-family: var(--display); font-style: normal; font-weight: 800; font-size: 1.6em; letter-spacing: -0.03em; color: var(--cobalt); }
+.signature { font-family: var(--display); font-style: normal; font-weight: 600; font-size: 1.6em; letter-spacing: -0.03em; color: var(--cobalt); }
 
 
 .letter, .photos, .cake, .party, .rsvp { margin-top: clamp(5rem, 16vw, 9rem); }
@@ -478,10 +478,10 @@ main > * { max-width: 44rem; margin-inline: auto; }
 .arrow { flex: none; color: var(--ink); }
 .new-date {
   display: block;
-  font-size: clamp(4.5rem, 32vw, 16rem);
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  line-height: .86;
+  font-size: clamp(4.5rem, 26vw, 14.5rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: .9;
   margin-top: .1em;
   margin-left: -0.04em;
   color: var(--cobalt);
@@ -505,9 +505,9 @@ body.arriving .hero-tagline { animation: fade-in .6s 2s ease both; }
 .count-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 1.1rem 0; }
 .count-grid div { display: flex; flex-direction: column; }
 .count-grid div + div { border-left: 1px solid rgba(19, 27, 51, .25); padding-left: clamp(.5rem, 3vw, 1.25rem); }
-.count-grid b { font-size: clamp(1.9rem, 9vw, 3.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.count-grid b { font-family: var(--serif); font-size: clamp(2rem, 9.5vw, 3.6rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; }
 .count-grid span { margin-top: .35em; color: var(--ink-soft); font-size: clamp(.78rem, 2.8vw, 1rem); }
-.count-msg { margin: 0; font-size: clamp(2.2rem, 10vw, 4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+.count-msg { margin: 0; font-size: clamp(2.2rem, 10vw, 4rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
 
 /* Details + RSVP */
 .party-address { margin-top: .3em !important; font-size: 1.05rem !important; font-weight: 400 !important; color: var(--ink-soft); }
@@ -518,7 +518,7 @@ body.arriving .hero-tagline { animation: fade-in .6s 2s ease both; }
 .field input {
   width: 100%; min-height: 50px; padding: .6em .8em;
   border: 2px solid var(--ink); border-radius: 8px;
-  background: #fff; color: var(--ink); font: 400 1.1rem var(--display);
+  background: #fff; color: var(--ink); font: 400 1.15rem var(--serif);
 }
 .field-small input { max-width: 7rem; }
 .choice { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; padding: 0; border: 0; }
@@ -541,7 +541,7 @@ body.arriving .hero-tagline { animation: fade-in .6s 2s ease both; }
   border-radius: 999px;
   background: transparent;
   color: var(--ink);
-  font: 600 1rem var(--display);
+  font: 500 1.08rem var(--serif);
   text-decoration: none;
   cursor: pointer;
   transition: background-color .15s, color .15s;
