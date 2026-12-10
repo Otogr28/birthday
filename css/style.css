@@ -359,6 +359,30 @@ body:not(.sealed) .cover { opacity: 0; visibility: hidden; pointer-events: none;
   0% { box-shadow: 0 10px 30px rgba(0, 0, 0, .6), 0 0 0 0 rgba(205, 168, 90, .55); }
   70%, 100% { box-shadow: 0 10px 30px rgba(0, 0, 0, .6), 0 0 0 18px rgba(205, 168, 90, 0); }
 }
+/* Music on/off, top right. */
+.music-btn {
+  position: fixed;
+  top: max(.8rem, env(safe-area-inset-top));
+  right: .8rem;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 46px;
+  padding: 0 .9rem;
+  border: 1px solid rgba(205, 168, 90, .6);
+  border-radius: 999px;
+  background: rgba(10, 10, 10, .72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--gold);
+  font: 500 .95rem var(--serif);
+  cursor: pointer;
+}
+.music-btn .music-off { display: none; }
+.music-btn[aria-pressed="false"] { color: var(--ink-soft); border-color: var(--line); }
+.music-btn[aria-pressed="false"] .music-off { display: block; }
+
 /* Room at the bottom so the button never covers the last buttons of the page. */
 main { padding-bottom: 5.5rem; }
 

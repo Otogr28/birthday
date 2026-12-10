@@ -29,3 +29,7 @@ python3 -m http.server 8000
 2. Settings → Pages → Source: "Deploy from a branch", rama `main`, carpeta `/ (root)`.
 3. La página queda en `https://<usuario>.github.io/website-birthday/`.
 4. Para que WhatsApp muestre la vista previa, cambiá `og:image` en `index.html` por la URL completa, por ejemplo `https://<usuario>.github.io/website-birthday/og-image.jpg`.
+
+## Créditos
+
+- Música: *Gymnopédie n.º 1* de Erik Satie, interpretada por Robin Alciatore. Grabación de dominio público (Musopen, vía Wikimedia Commons).

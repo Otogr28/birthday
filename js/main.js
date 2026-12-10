@@ -123,6 +123,9 @@
   async function openEnvelope() {
     if (opening) return;
     opening = true;
+    // Start the music inside the tap itself (phones refuse sound that starts later);
+    // it stays silent until the letter is out, then fades in.
+    if (music && musicOn) music.play().catch(() => {});
     envelope.classList.add("is-flipped");
     await wait(950);
     envelope.classList.add("is-open");
@@ -132,6 +135,7 @@
     inside.hidden = false;
     window.scrollTo(0, 0);
     updateScroll();
+    if (music) { musicBtn.hidden = false; syncMusic(); }
     document.body.classList.add("arriving");
     document.body.classList.remove("sealed");
     $("hero").focus({ preventScroll: true });
@@ -146,6 +150,7 @@
     inside.hidden = true;
     clearTimeout(hintTimer);
     nextBtn.classList.remove("is-on");
+    if (music) { musicBtn.hidden = true; syncMusic(); }
     opening = false;
     relight();
     envelope.focus();
@@ -365,6 +370,46 @@
   }, { passive: true });
   addEventListener("resize", syncNext);
   viewer.addEventListener("close", syncNext);
+
+  // ---------- Music ----------
+  // Starts on the tap that opens the envelope (browsers only allow sound after a tap).
+  const musicBtn = $("music-btn");
+  let music = null, musicOn = true, fadeTimer = 0;
+  if (C.music && C.music.src) {
+    music = new Audio(C.music.src);
+    music.loop = true;
+    music.preload = "auto";
+    music.volume = 0;
+  }
+  const musicTarget = () => Math.min(1, Math.max(0, (C.music && C.music.volume) || 0.8));
+  function fadeMusic(to, then) {
+    clearInterval(fadeTimer);
+    fadeTimer = setInterval(() => {
+      const v = music.volume + Math.sign(to - music.volume) * 0.03;
+      if (Math.abs(to - v) < 0.035) { music.volume = to; clearInterval(fadeTimer); if (then) then(); }
+      else music.volume = Math.min(1, Math.max(0, v));
+    }, 60);
+  }
+  function syncMusic() {
+    if (!music) return;
+    musicBtn.setAttribute("aria-pressed", String(musicOn));
+    $("music-label").textContent = musicOn ? "Quitar música" : "Poner música";
+    const shouldPlay = musicOn && !inside.hidden && !document.hidden;
+    if (shouldPlay) {
+      music.play().then(() => fadeMusic(musicTarget())).catch(() => {
+        // The browser refused (no tap yet): show the button as off so a tap starts it.
+        musicOn = false;
+        musicBtn.setAttribute("aria-pressed", "false");
+        $("music-label").textContent = "Poner música";
+      });
+    } else if (!music.paused) {
+      fadeMusic(0, () => music.pause());
+    }
+  }
+  if (music) {
+    musicBtn.addEventListener("click", () => { musicOn = !musicOn; syncMusic(); });
+    document.addEventListener("visibilitychange", syncMusic);
+  }
 
   // ---------- Candles ----------
   const candleRow = $("candles");
@@ -631,6 +676,7 @@
     document.body.classList.remove("sealed");
     opening = true;
     updateScroll();
+    if (music) { musicBtn.hidden = false; syncMusic(); }
     armHint(300);
   }
 })();
