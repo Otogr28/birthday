@@ -120,51 +120,110 @@
   envelope.addEventListener("click", openEnvelope);
   $("reseal-btn").addEventListener("click", sealEnvelope);
 
-  // ---------- Photos ----------
+  // ---------- Photos and videos, in scenes ----------
   const wall = $("photo-wall");
-  const loaded = []; // photos that actually exist, for the viewer
+  const loaded = []; // items that actually exist, for the viewer
   const viewer = $("viewer");
+  const viewerImg = $("viewer-img");
+  const viewerVideo = $("viewer-video");
+  const isVideo = (src) => /\.(mp4|webm|m4v)$/i.test(src);
   let current = 0;
 
-  (C.photos || []).forEach((photo) => {
-    const print = document.createElement("button");
-    print.type = "button";
-    print.className = "print";
+  const scenes = C.scenes || (C.photos ? [{ prompt: "", items: C.photos }] : []);
 
-    const img = new Image();
-    img.alt = photo.caption || "Foto";
-    img.loading = "lazy";
-    const caption = document.createElement("span");
-    caption.className = "print-caption";
-    caption.textContent = photo.caption || "";
+  // Videos only play while they are on screen.
+  const videoWatcher = "IntersectionObserver" in window && !reduceMotion
+    ? new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) en.target.play().catch(() => {});
+          else en.target.pause();
+        });
+      }, { threshold: 0.25 })
+    : null;
 
-    img.addEventListener("load", () => {
-      queueScroll();
-      loaded.push(photo);
-      print.addEventListener("click", () => showPhoto(loaded.indexOf(photo)));
+  scenes.forEach((scene) => {
+    const block = document.createElement("div");
+    block.className = "scene";
+    if (scene.prompt) {
+      const p = document.createElement("p");
+      p.className = "scene-prompt";
+      p.setAttribute("data-reveal", "");
+      p.textContent = scene.prompt;
+      block.appendChild(p);
+    }
+    const row = document.createElement("div");
+    row.className = "scene-row" + ((scene.items || []).length === 1 ? " is-single" : "");
+
+    (scene.items || []).forEach((item) => {
+      const print = document.createElement("button");
+      print.type = "button";
+      print.className = "print";
+      const caption = document.createElement("span");
+      caption.className = "print-caption";
+      caption.textContent = item.caption || "";
+
+      const ready = () => {
+        if (loaded.includes(item)) return;
+        loaded.push(item);
+        queueScroll();
+        print.addEventListener("click", () => showPhoto(loaded.indexOf(item)));
+      };
+      const missing = (el) => {
+        print.classList.add("is-missing");
+        print.disabled = true;
+        const note = document.createElement("span");
+        note.className = "print-missing";
+        note.textContent = `Poné el archivo en ${item.src}`;
+        el.replaceWith(note);
+      };
+
+      let media;
+      if (isVideo(item.src)) {
+        media = document.createElement("video");
+        media.muted = true;
+        media.loop = true;
+        media.playsInline = true;
+        media.setAttribute("playsinline", "");
+        media.preload = "metadata";
+        if (item.poster) media.poster = item.poster;
+        if (reduceMotion) media.controls = true;
+        media.setAttribute("aria-label", item.caption || scene.prompt || "Video");
+        media.addEventListener("loadedmetadata", ready);
+        media.addEventListener("error", () => missing(media));
+        media.src = item.src;
+        if (videoWatcher) videoWatcher.observe(media);
+      } else {
+        media = new Image();
+        media.alt = item.caption || scene.prompt || "Foto";
+        media.loading = "lazy";
+        media.addEventListener("load", ready);
+        media.addEventListener("error", () => missing(media));
+        media.src = item.src;
+      }
+      print.append(media, caption);
+      row.appendChild(print);
     });
-    img.addEventListener("error", () => {
-      print.classList.add("is-missing");
-      print.disabled = true;
-      const note = document.createElement("span");
-      note.className = "print-missing";
-      note.textContent = `Poné una foto en ${photo.src}`;
-      img.replaceWith(note);
-    });
-    img.src = photo.src;
-
-    print.append(img, caption);
-    wall.appendChild(print);
+    block.appendChild(row);
+    wall.appendChild(block);
   });
-  if (!(C.photos || []).length) wall.closest("section").hidden = true;
+  if (!scenes.length) wall.closest("section").hidden = true;
 
   function showPhoto(i) {
     if (!loaded.length) return;
     current = (i + loaded.length) % loaded.length;
-    const photo = loaded[current];
-    $("viewer-img").src = photo.src;
-    $("viewer-img").alt = photo.caption || "Foto";
-    $("viewer-caption").textContent = photo.caption || "";
+    const item = loaded[current];
+    const video = isVideo(item.src);
+    viewerImg.hidden = video;
+    viewerVideo.hidden = !video;
+    viewerVideo.pause();
+    if (video) {
+      viewerVideo.src = item.src;
+      viewerVideo.play().catch(() => {});
+    } else {
+      viewerImg.src = item.src;
+      viewerImg.alt = item.caption || "Foto";
+    }
+    $("viewer-caption").textContent = item.caption || "";
     const many = loaded.length > 1;
     $("viewer-prev").hidden = $("viewer-next").hidden = !many;
     if (!viewer.open) viewer.showModal();
@@ -172,6 +231,7 @@
   $("viewer-prev").addEventListener("click", () => showPhoto(current - 1));
   $("viewer-next").addEventListener("click", () => showPhoto(current + 1));
   $("viewer-close").addEventListener("click", () => viewer.close());
+  viewer.addEventListener("close", () => viewerVideo.pause());
   viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
   viewer.addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft") showPhoto(current - 1);

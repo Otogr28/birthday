@@ -50,15 +50,47 @@ window.CARD = {
   ],
   signoff: "Nos vemos el 26,",
 
-  // Fotos. Pon los archivos en la carpeta images/ y lístalos aquí.
-  // Sirve cualquier forma. Si falta un archivo, sale un aviso en vez de romperse.
-  photos: [
-    { src: "images/01.jpg", caption: "Escribí aquí el pie de foto" },
-    { src: "images/02.jpg", caption: "Y aquí otro" },
-    { src: "images/03.jpg", caption: "" },
-    { src: "images/04.jpg", caption: "" },
-    { src: "images/05.jpg", caption: "" },
-    { src: "images/06.jpg", caption: "" },
+  // Fotos y videos, por escenas. Cada escena aparece al bajar con su frase
+  // (prompt) y una o dos fotos o videos. Poné los archivos en images/.
+  // Los videos (.mp4) se reproducen solos, sin sonido; "poster" es la imagen
+  // que se ve mientras cargan.
+  scenes: [
+    {
+      prompt: "Mucho tiempo lo pasé estudiando.",
+      items: [
+        { src: "images/estudio-pizarra.mp4", poster: "images/estudio-pizarra-poster.jpg", caption: "" },
+        { src: "images/estudio-circuito.mp4", poster: "images/estudio-circuito-poster.jpg", caption: "" },
+      ],
+    },
+    {
+      prompt: "Pero no todo fue estudiar.",
+      items: [
+        { src: "images/amigos-lentes.jpg", caption: "" },
+        { src: "images/noche-ciudad.jpg", caption: "" },
+      ],
+    },
+    {
+      prompt: "Hubo salidas que no estaban en el plan.",
+      items: [
+        { src: "images/noche-selfie.jpg", caption: "" },
+        { src: "images/restaurante.jpg", caption: "" },
+      ],
+    },
+    {
+      prompt: "Y gente que hizo el año mejor.",
+      items: [
+        { src: "images/selfie-sofa.jpg", caption: "" },
+        { src: "images/pulgares.jpg", caption: "" },
+      ],
+    },
+    {
+      prompt: "Uno que otro momento para la foto.",
+      items: [{ src: "images/flores.jpg", caption: "" }],
+    },
+    {
+      prompt: "Y bueno, este soy yo. Un año más viejo.",
+      items: [{ src: "images/espejo.jpg", caption: "" }],
+    },
   ],
 
   // Lo que aparece cuando se apagan todas las velas.

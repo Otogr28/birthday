@@ -11,7 +11,7 @@ Todo el contenido está en [`js/config.js`](js/config.js): nombre, carta, fotos,
 - **Fecha límite:** al llenar `event.rsvpDeadline` se muestra sobre el formulario.
 - **WhatsApp:** `event.whatsapp` es el número que recibe las confirmaciones.
 
-- **Fotos:** reemplaza los archivos de `images/` (ahora son placeholders) y ajusta la lista `photos`. Conviene reducirlas a unos 1600 px de ancho.
+- **Fotos y videos:** van en `images/` y se listan en `scenes`. Cada escena tiene una frase (`prompt`) y una o dos fotos o videos `.mp4`. Conviene reducir las fotos a unos 1600 px y los videos a clips cortos sin audio.
 - **Enlace por persona:** agrega `?to=Nombre` al enlace y el sobre y el saludo salen con ese nombre.
 - **Edad:** con `birthYear` el sello muestra la edad y hay una vela por año.
 
@@ -28,4 +28,4 @@ python3 -m http.server 8000
 1. Sube el repositorio a GitHub.
 2. Settings → Pages → Source: "Deploy from a branch", rama `main`, carpeta `/ (root)`.
 3. La página queda en `https://<usuario>.github.io/website-birthday/`.
-4. Para que WhatsApp muestre la vista previa, cambiá `og:image` en `index.html` por la URL completa, por ejemplo `https://<usuario>.github.io/website-birthday/og-image.png`.
+4. Para que WhatsApp muestre la vista previa, cambiá `og:image` en `index.html` por la URL completa, por ejemplo `https://<usuario>.github.io/website-birthday/og-image.jpg`.
