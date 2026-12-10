@@ -244,11 +244,18 @@
   // The value eases toward its target each frame instead of jumping, so a hard
   // flick of the wheel still plays as a smooth entrance.
   const scrubbed = [...document.querySelectorAll("[data-reveal], .print")].map((el) => ({ el, cur: 0, shown: -1 }));
-  const EASE = 0.085; // lower = slower, softer catch-up
+  const SETTLE_MS = 170; // higher = slower, softer catch-up
   let scrollQueued = false;
+  let scrollRaf = 0, scrollTimer = 0, lastTick = 0;
   function updateScroll(snap) {
     scrollQueued = false;
+    cancelAnimationFrame(scrollRaf);
+    clearTimeout(scrollTimer);
     if (reduceMotion || inside.hidden) return;
+    const now = performance.now();
+    const dt = Math.min(64, lastTick ? now - lastTick : 16); // time-based, so 60 Hz and 120 Hz screens match
+    lastTick = now;
+    const EASE = 1 - Math.exp(-dt / SETTLE_MS);
     const vh = innerHeight;
     let moving = false;
     for (const s of scrubbed) {
@@ -266,9 +273,13 @@
       if (out !== s.shown) { s.shown = out; s.el.style.setProperty("--p", out); }
     }
     if (moving) queueScroll();
+    else lastTick = 0;
   }
   const queueScroll = () => {
-    if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(() => updateScroll()); }
+    if (scrollQueued) return;
+    scrollQueued = true;
+    scrollRaf = requestAnimationFrame(() => updateScroll());
+    scrollTimer = setTimeout(() => updateScroll(), 80); // in case frames are being throttled
   };
   addEventListener("scroll", queueScroll, { passive: true });
   addEventListener("resize", queueScroll);
