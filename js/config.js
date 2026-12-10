@@ -95,8 +95,15 @@ window.CARD = {
       items: [{ src: "images/flores.jpg", caption: "" }],
     },
     {
+      prompt: "Y llamadas hasta la madrugada.",
+      items: [{ src: "images/videollamada.jpg", caption: "" }],
+    },
+    {
       prompt: "Y bueno, su servidor.",
-      items: [{ src: "images/espejo.jpg", caption: "" }],
+      items: [
+        { src: "images/espejo.jpg", caption: "" },
+        { src: "images/espejo-cuarto.jpg", caption: "" },
+      ],
     },
   ],
 
