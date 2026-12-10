@@ -1,7 +1,15 @@
 /* Birthday invitation
    Palette: black page, gold accent, ivory text; paper surfaces are ivory with black ink. */
 :root {
-  --sky: #0A0A0A;        /* page */
+  --sky: #060606;        /* page */
+  /* Chiaroscuro haze: warm light from the upper left, cold smoke opposite. */
+  --haze:
+    radial-gradient(58% 46% at 14% 8%, rgba(205, 168, 90, .20), transparent 72%),
+    radial-gradient(46% 40% at 92% 84%, rgba(160, 112, 48, .15), transparent 72%),
+    radial-gradient(64% 52% at 78% 14%, rgba(70, 82, 104, .22), transparent 72%),
+    radial-gradient(60% 56% at 16% 90%, rgba(44, 52, 68, .26), transparent 72%);
+  --vignette: radial-gradient(115% 85% at 50% 45%, transparent 35%, rgba(0, 0, 0, .9) 100%);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
   --paper: #FBFAF6;
   --ink: #F4EFE4;        /* text on the page */
   --ink-soft: #A39C8E;
@@ -47,6 +55,30 @@ body {
 
 body.sealed { overflow: hidden; }
 
+/* Fixed atmosphere behind the page: drifting haze, vignette and grain. */
+.atmo { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: var(--sky); }
+.atmo::before {
+  content: "";
+  position: absolute;
+  inset: -18%;
+  background: var(--haze);
+  animation: haze-drift 38s ease-in-out infinite alternate;
+}
+.atmo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--grain), var(--vignette);
+  background-size: 240px 240px, auto;
+  opacity: 1;
+}
+.atmo::after { background-blend-mode: normal; }
+@keyframes haze-drift {
+  from { transform: translate3d(-3%, -2%, 0) scale(1); }
+  to { transform: translate3d(4%, 3%, 0) scale(1.12); }
+}
+main, .cover > * { position: relative; z-index: 1; }
+
 h1, h2 { font-family: var(--display); font-weight: 500; letter-spacing: -0.015em; line-height: 1.08; margin: 0; }
 h2 { font-size: clamp(2rem, 7vw, 3.25rem); }
 
@@ -64,7 +96,7 @@ h2 { font-size: clamp(2rem, 7vw, 3.25rem); }
   justify-content: center;
   gap: 2.5rem;
   padding: 1.5rem;
-  background: var(--sky);
+  background: var(--vignette), var(--haze), var(--sky);
   transition: opacity .6s ease, visibility .6s;
 }
 body:not(.sealed) .cover { opacity: 0; visibility: hidden; pointer-events: none; }
