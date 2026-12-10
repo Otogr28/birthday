@@ -84,7 +84,7 @@ window.CARD = {
       ],
     },
     {
-      prompt: "Y hasta me salió la carta buena.",
+      prompt: "Y hasta con buena suerte y bendecido.",
       items: [{ src: "images/carta-pokemon.mp4", poster: "images/carta-pokemon-poster.jpg", caption: "" }],
     },
     {
