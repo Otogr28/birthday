@@ -44,7 +44,7 @@ window.CARD = {
 
   // La carta. Un texto por párrafo.
   letter: [
-    "Mi cumpleaños fue el 28 de noviembre, pero ese día no estaba en Honduras. Así que lo vamos a celebrar ahora que llego, con un mes de atraso y cero culpa.",
+    "Como sabrán, mi cumpleaños fue el 28 de noviembre. Pero sé que me extrañan, entonces por eso, solo por ustedes (no es que yo los extrañe), lo vamos a celebrar así.",
     "Este año se fue rápido. Algunas de sus mejores partes están en las fotos de abajo, y es bastante probable que salgas en alguna.",
     "Bajá, mirá las fotos, ayudame con las velas y al final confirmame si venís.",
   ],
