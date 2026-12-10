@@ -105,6 +105,7 @@
     document.body.classList.remove("sealed");
     $("hero").focus({ preventScroll: true });
     setTimeout(() => document.body.classList.remove("arriving"), 3000);
+    armHint(reduceMotion ? 300 : 2600);
   }
 
   function sealEnvelope() {
@@ -112,6 +113,8 @@
     document.body.classList.add("sealed");
     envelope.classList.remove("is-flipped", "is-open", "is-out");
     inside.hidden = true;
+    clearTimeout(hintTimer);
+    hint.classList.remove("is-on");
     opening = false;
     relight();
     envelope.focus();
@@ -284,6 +287,19 @@
   addEventListener("scroll", queueScroll, { passive: true });
   addEventListener("resize", queueScroll);
   addEventListener("load", queueScroll);
+
+  // ---------- Down arrow ----------
+  // Shown once the hero has finished appearing, hidden as soon as the page is scrolled.
+  const hint = $("scroll-hint");
+  let hintTimer = 0;
+  function armHint(delay) {
+    clearTimeout(hintTimer);
+    hint.classList.remove("is-on");
+    hintTimer = setTimeout(() => { if (scrollY < 40 && !inside.hidden) hint.classList.add("is-on"); }, delay);
+  }
+  addEventListener("scroll", () => {
+    if (scrollY > 40) { clearTimeout(hintTimer); hint.classList.remove("is-on"); }
+  }, { passive: true });
 
   // ---------- Candles ----------
   const candleRow = $("candles");
@@ -550,5 +566,6 @@
     document.body.classList.remove("sealed");
     opening = true;
     updateScroll();
+    armHint(300);
   }
 })();

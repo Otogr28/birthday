@@ -313,6 +313,36 @@ body:not(.sealed) .cover { opacity: 0; visibility: hidden; pointer-events: none;
 .cover:has(.is-flipped) .cover-hint { opacity: 0; }
 #cover-count { color: var(--ink); }
 
+/* The sealed envelope shakes a little every 3 seconds to invite a tap. */
+.envelope:not(.is-flipped) { animation: envelope-shake 3s ease-in-out 1.5s infinite; }
+@keyframes envelope-shake {
+  0%, 78%, 100% { transform: none; }
+  82% { transform: rotate(-2.6deg) translateX(-3px); }
+  86% { transform: rotate(2.6deg) translateX(3px); }
+  90% { transform: rotate(-1.8deg) translateX(-2px); }
+  94% { transform: rotate(1.2deg) translateX(1px); }
+}
+
+/* Down arrow after the envelope opens; goes away once the page is scrolled. */
+.scroll-hint {
+  position: fixed;
+  left: 50%;
+  bottom: max(1.4rem, env(safe-area-inset-bottom));
+  z-index: 5;
+  margin-left: -16px;
+  color: var(--gold);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .5s ease, visibility .5s;
+}
+.scroll-hint.is-on { opacity: 1; visibility: visible; }
+.scroll-hint svg { display: block; animation: hint-bob 1.9s ease-in-out infinite; }
+@keyframes hint-bob {
+  0%, 100% { opacity: .15; transform: translateY(-7px); }
+  50% { opacity: 1; transform: translateY(5px); }
+}
+
 /* ---------- Inside ---------- */
 
 main { padding: clamp(2rem, 8vw, 5rem) 1.25rem 0; }
