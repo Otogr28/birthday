@@ -484,16 +484,28 @@
   let fleeX = 0, fleeY = 0, dodges = 0;
   function flee(e) {
     if (e && e.cancelable) e.preventDefault();
+    // Measure the button where it sits without any offset (it may be mid-flight).
+    const prev = noOption.style.transform;
+    noOption.style.transition = "none";
+    noOption.style.transform = "none";
     const r = noOption.getBoundingClientRect();
-    const baseLeft = r.left - fleeX;
-    const baseTop = r.top - fleeY;
-    const margin = 12;
-    const minX = margin - baseLeft;
-    const maxX = document.documentElement.clientWidth - margin - r.width - baseLeft;
-    const minY = Math.max(-170, margin - baseTop);
-    const maxY = Math.min(170, innerHeight - margin - r.height - baseTop);
+    const area = form.getBoundingClientRect();
+    noOption.style.transform = prev;
+    void noOption.offsetWidth;
+    noOption.style.transition = "";
+
+    // Stay inside the screen's side margins and inside the form, top to bottom.
+    const margin = 16;
+    const vw = document.documentElement.clientWidth;
+    const loX = Math.max(margin, area.left);
+    const hiX = Math.max(loX, Math.min(vw - margin, area.right) - r.width);
+    let loY = Math.max(margin, area.top);
+    let hiY = Math.min(innerHeight - margin, area.bottom) - r.height;
+    if (hiY < loY) { loY = area.top; hiY = Math.max(loY, area.bottom - r.height); }
+    const minX = loX - r.left, maxX = hiX - r.left;
+    const minY = loY - r.top, maxY = hiY - r.top;
     let x = fleeX, y = fleeY;
-    for (let i = 0; i < 20 && Math.hypot(x - fleeX, y - fleeY) < 110; i++) {
+    for (let i = 0; i < 30 && Math.hypot(x - fleeX, y - fleeY) < 90; i++) {
       x = minX + Math.random() * (maxX - minX);
       y = minY + Math.random() * (maxY - minY);
     }
