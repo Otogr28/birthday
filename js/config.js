@@ -65,6 +65,7 @@ window.CARD = {
       prompt: "Y cuando digo mucho, es mucho.",
       items: [
         { src: "images/estudio-laboratorio.mp4", poster: "images/estudio-laboratorio-poster.jpg", caption: "" },
+        { src: "images/estudio-protoboard.mp4", poster: "images/estudio-protoboard-poster.jpg", caption: "" },
         { src: "images/estudio-pizarra-llena.jpg", caption: "" },
       ],
     },
